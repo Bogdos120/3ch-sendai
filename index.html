@@ -63,7 +63,7 @@
             cursor: wait;
         }
 
-        input[type="text"], textarea {
+        input[type="text"], input[type="email"], input[type="password"], textarea {
             font-family: "MS PGothic", "Courier New", monospace;
             font-size: 13px;
             background-color: #FFFFFF;
@@ -106,6 +106,20 @@
         .board-nav a.active-board {
             color: #CC0000;
             text-decoration: underline;
+        }
+
+        .mod-bar {
+            display: none;
+            background-color: #FFE5E5;
+            border: 1px solid #CC0000;
+            padding: 4px 8px;
+            margin-bottom: 8px;
+            font-size: 12px;
+            color: #800000;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
         }
 
         .header-box {
@@ -290,10 +304,32 @@
             text-decoration: underline;
         }
 
+        .post-author.admin-author {
+            color: #CC0000;
+            font-weight: bold;
+        }
+
         .post-date-id {
             font-family: "Courier New", monospace;
             font-size: 12px;
             color: #333333;
+        }
+
+        .post-mod-actions {
+            margin-left: 8px;
+            font-family: "Courier New", monospace;
+            font-size: 11px;
+        }
+
+        .post-mod-actions a {
+            color: #CC0000;
+            margin-right: 4px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .post-mod-actions a:hover {
+            text-decoration: underline;
         }
 
         .post-body {
@@ -302,6 +338,12 @@
             word-wrap: break-word;
             font-size: 13px;
             color: #111111;
+        }
+
+        .redacted-text {
+            color: #CC0000;
+            font-style: italic;
+            font-weight: bold;
         }
 
         .quote-line {
@@ -355,7 +397,7 @@
 
         .reply-table {
             width: 100%;
-            max-width: 600px;
+            max-width: 640px;
             border-collapse: collapse;
         }
 
@@ -366,7 +408,7 @@
         }
 
         .reply-table td.label-col {
-            width: 85px;
+            width: 95px;
             font-weight: bold;
             white-space: nowrap;
         }
@@ -380,6 +422,15 @@
             width: 100%;
             height: 95px;
             resize: vertical;
+        }
+
+        .mod-reply-row {
+            display: none;
+            background-color: #F6E6E6;
+        }
+
+        .mod-reply-row td.label-col {
+            color: #800000;
         }
 
         .form-status {
@@ -427,6 +478,64 @@
             color: #000000;
         }
 
+        .mod-modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.45);
+            z-index: 10000;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+        }
+
+        .mod-modal {
+            width: 100%;
+            max-width: 340px;
+            background-color: #D4D0C8;
+            border: 2px outset #FFFFFF;
+            box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.35);
+        }
+
+        .mod-modal-title {
+            background-color: #000080;
+            color: #FFFFFF;
+            font-weight: bold;
+            font-size: 12px;
+            padding: 4px 8px;
+        }
+
+        .mod-modal-body {
+            padding: 10px;
+            font-size: 12px;
+        }
+
+        .mod-modal-body label {
+            display: block;
+            margin-bottom: 3px;
+            font-weight: bold;
+        }
+
+        .mod-modal-body input {
+            width: 100%;
+            margin-bottom: 8px;
+        }
+
+        .mod-modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 6px;
+            margin-top: 4px;
+        }
+
+        .mod-modal-error {
+            color: #CC0000;
+            font-weight: bold;
+            font-size: 11px;
+            min-height: 14px;
+            margin-bottom: 6px;
+        }
+
         @media (max-width: 600px) {
             body {
                 padding: 4px;
@@ -462,6 +571,11 @@
         <div style="font-family: 'Courier New', monospace; font-size: 11px; color: #555;">
             Сэндай (Тохоку) | <span id="top-date">2000/04/12 (Ср)</span>
         </div>
+    </div>
+
+    <div class="mod-bar" id="mod-bar">
+        <div><b>★ РЕЖИМ МОДЕРАТОРА АКТИВЕН</b> (<span id="mod-email-label"></span>)</div>
+        <div><button type="button" id="btn-mod-logout">Выйти</button></div>
     </div>
 
     <div class="board-notice" id="board-notice"></div>
@@ -534,6 +648,23 @@
                             </label>
                         </td>
                     </tr>
+                    <tr class="mod-reply-row">
+                        <td class="label-col">★ Дата/время:</td>
+                        <td>
+                            <input type="text" id="mod-custom-date" maxlength="30" placeholder="00/04/12 03:14">
+                            <span style="font-size: 11px; color: #555;">(пусто = текущее время)</span>
+                        </td>
+                    </tr>
+                    <tr class="mod-reply-row">
+                        <td class="label-col">★ ID автора:</td>
+                        <td>
+                            <input type="text" id="mod-custom-uid" maxlength="16" placeholder="например sD08fGh" style="max-width: 150px;">
+                            <button type="button" id="btn-gen-uid">Случайный</button>
+                            <label style="font-size: 11px; color: #800000; margin-left: 6px; cursor: pointer; font-weight: bold;">
+                                <input type="checkbox" id="mod-as-admin"> От лица администрации (★)
+                            </label>
+                        </td>
+                    </tr>
                     <tr>
                         <td class="label-col">Сообщение:</td>
                         <td>
@@ -561,15 +692,35 @@
             <span class="retro-badge">WinDoze 98 / 800×600</span>
         </div>
         <div>
-            Оптимизировано под Internet Exploder 5.0 / Netscrape 4.7 | WinDoze 98 | 800×600 | Все права на бред принадлежат анонимам (c) 1999–2000 3ch
+            Оптимизировано под Internet Exploder 5.0 / Netscrape 4.7 | WinDoze 98 | 800×600 | Все права на бред принадлежат анонимам <span id="copyright-trigger" style="user-select: none;">(c) 1999–2000 3ch</span>
         </div>
     </div>
 </div>
 
 <div id="quote-preview"></div>
 
+<div class="mod-modal-overlay" id="mod-modal-overlay">
+    <div class="mod-modal">
+        <div class="mod-modal-title">3ch.ne.jp — Авторизация</div>
+        <div class="mod-modal-body">
+            <form id="mod-login-form">
+                <label for="mod-login-email">E-mail:</label>
+                <input type="email" id="mod-login-email" required autocomplete="username">
+                <label for="mod-login-pass">Пароль:</label>
+                <input type="password" id="mod-login-pass" required autocomplete="current-password">
+                <div class="mod-modal-error" id="mod-login-error"></div>
+                <div class="mod-modal-actions">
+                    <button type="button" id="btn-mod-cancel">Отмена</button>
+                    <button type="submit" id="btn-mod-submit">Войти</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
 <script>
     const FIREBASE_DB_URL = "https://chjp-afb05-default-rtdb.europe-west1.firebasedatabase.app";
+    const FIREBASE_API_KEY = "AIzaSyCe-moQhQCegnVeXa2TeKX5MFt3i6yadfY";
     const SITE_DATE = "2000/04/12 (Ср)";
     const POST_DATE_PREFIX = "00/04/12";
     const BASE_VISITS = 48219;
@@ -719,15 +870,33 @@
     ];
 
     const dbBaseUrl = FIREBASE_DB_URL.trim().replace(/\/+$/, "");
+    const MOD_STORAGE_KEY = "3ch_mod_session";
     let activeThreadId = 1;
     let currentFilter = "";
     const remotePostsByThread = {};
     const remoteSnapshots = {};
     let activeEventSource = null;
     let pollTimer = null;
+    let modSession = loadModSession();
 
     const topDateEl = document.getElementById("top-date");
     const headerDateEl = document.getElementById("header-date");
+    const modBarEl = document.getElementById("mod-bar");
+    const modEmailLabelEl = document.getElementById("mod-email-label");
+    const btnModLogoutEl = document.getElementById("btn-mod-logout");
+    const modReplyRows = document.querySelectorAll(".mod-reply-row");
+    const modCustomDateEl = document.getElementById("mod-custom-date");
+    const modCustomUidEl = document.getElementById("mod-custom-uid");
+    const btnGenUidEl = document.getElementById("btn-gen-uid");
+    const modAsAdminEl = document.getElementById("mod-as-admin");
+    const copyrightTriggerEl = document.getElementById("copyright-trigger");
+    const modModalOverlayEl = document.getElementById("mod-modal-overlay");
+    const modLoginFormEl = document.getElementById("mod-login-form");
+    const modLoginEmailEl = document.getElementById("mod-login-email");
+    const modLoginPassEl = document.getElementById("mod-login-pass");
+    const modLoginErrorEl = document.getElementById("mod-login-error");
+    const btnModCancelEl = document.getElementById("btn-mod-cancel");
+    const btnModSubmitEl = document.getElementById("btn-mod-submit");
     const threadListEl = document.getElementById("thread-list");
     const threadErrorBoxEl = document.getElementById("thread-error-box");
     const threadTitleEl = document.getElementById("thread-title");
@@ -747,6 +916,117 @@
 
     topDateEl.textContent = SITE_DATE;
     headerDateEl.textContent = SITE_DATE;
+
+    function loadModSession() {
+        try {
+            const raw = localStorage.getItem(MOD_STORAGE_KEY);
+            if (!raw) return null;
+            const parsed = JSON.parse(raw);
+            if (parsed && parsed.idToken && parsed.refreshToken) {
+                return parsed;
+            }
+        } catch (_) {}
+        return null;
+    }
+
+    function saveModSession(session) {
+        modSession = session;
+        try {
+            if (session) {
+                localStorage.setItem(MOD_STORAGE_KEY, JSON.stringify(session));
+            } else {
+                localStorage.removeItem(MOD_STORAGE_KEY);
+            }
+        } catch (_) {}
+    }
+
+    function isModerator() {
+        return Boolean(modSession && modSession.idToken);
+    }
+
+    function updateModUI() {
+        const active = isModerator();
+        modBarEl.style.display = active ? "flex" : "none";
+        modEmailLabelEl.textContent = active ? (modSession.email || "mod") : "";
+        modReplyRows.forEach(row => {
+            row.style.display = active ? "table-row" : "none";
+        });
+        renderActiveThread();
+    }
+
+    async function refreshModToken() {
+        if (!modSession || !modSession.refreshToken) return null;
+        try {
+            const res = await fetch(`https://securetoken.googleapis.com/v1/token?key=${encodeURIComponent(FIREBASE_API_KEY)}`, {
+                method: "POST",
+                headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                body: `grant_type=refresh_token&refresh_token=${encodeURIComponent(modSession.refreshToken)}`
+            });
+            if (!res.ok) throw new Error("Refresh failed");
+            const data = await res.json();
+            const updated = {
+                email: modSession.email,
+                idToken: data.id_token,
+                refreshToken: data.refresh_token,
+                expiresAt: Date.now() + (parseInt(data.expires_in, 10) || 3600) * 1000
+            };
+            saveModSession(updated);
+            return updated.idToken;
+        } catch (_) {
+            saveModSession(null);
+            updateModUI();
+            return null;
+        }
+    }
+
+    async function getValidIdToken() {
+        if (!modSession) return null;
+        if (!modSession.expiresAt || Date.now() > modSession.expiresAt - 60000) {
+            return await refreshModToken();
+        }
+        return modSession.idToken;
+    }
+
+    async function redactPost(threadId, dbKey, postNum) {
+        if (!confirm(`Зачистить текст поста >>${postNum} на «[Удалено администрацией 3ch]»?`)) return;
+        const token = await getValidIdToken();
+        if (!token) {
+            alert("Сессия модератора истекла. Войдите снова.");
+            return;
+        }
+        try {
+            const res = await fetch(`${dbBaseUrl}/threads/${threadId}/posts/${dbKey}.json?auth=${encodeURIComponent(token)}`, {
+                method: "PATCH",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    text: "[Удалено администрацией 3ch]",
+                    redacted: true
+                })
+            });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            await loadRemotePosts(threadId);
+        } catch (err) {
+            alert("Не удалось зачистить пост. Проверьте правила Rules и ваш UID в Firebase.");
+        }
+    }
+
+    async function deletePost(threadId, dbKey, postNum) {
+        if (!confirm(`Полностью удалить пост >>${postNum} из базы? Номера следующих постов сдвинутся.`)) return;
+        const token = await getValidIdToken();
+        if (!token) {
+            alert("Сессия модератора истекла. Войдите снова.");
+            return;
+        }
+        try {
+            const res = await fetch(`${dbBaseUrl}/threads/${threadId}/posts/${dbKey}.json?auth=${encodeURIComponent(token)}`, {
+                method: "DELETE"
+            });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            await loadRemotePosts(threadId);
+        } catch (err) {
+            alert("Не удалось удалить пост. Проверьте правила Rules и ваш UID в Firebase.");
+        }
+    }
 
     function escapeHtml(str) {
         return String(str)
@@ -781,19 +1061,22 @@
 
     function getMergedPosts(thread) {
         const remoteMap = remotePostsByThread[thread.id] || {};
-        const remoteList = Object.keys(remoteMap)
+        const remoteEntries = Object.keys(remoteMap)
             .sort()
-            .map(key => remoteMap[key])
-            .filter(item => item && typeof item.text === "string");
+            .map(key => ({ key, post: remoteMap[key] }))
+            .filter(entry => entry.post && typeof entry.post.text === "string");
 
         const baseCount = thread.posts.length;
-        const numberedRemote = remoteList.map((post, idx) => ({
+        const numberedRemote = remoteEntries.map((entry, idx) => ({
             num: baseCount + idx + 1,
-            author: post.author || "Безымянный@Сэндай",
-            email: post.email || "",
-            date: post.date || getSendaiDateString(),
-            uid: post.uid || "anon000",
-            text: post.text
+            dbKey: entry.key,
+            author: entry.post.author || "Безымянный@Сэндай",
+            email: entry.post.email || "",
+            date: entry.post.date || getSendaiDateString(),
+            uid: entry.post.uid || "anon000",
+            text: entry.post.text,
+            isAdmin: Boolean(entry.post.isAdmin),
+            redacted: Boolean(entry.post.redacted)
         }));
 
         return thread.posts.concat(numberedRemote);
@@ -939,6 +1222,7 @@
     function renderActiveThread() {
         const thread = getActiveThread();
         const allPosts = getMergedPosts(thread);
+        const modActive = isModerator();
         threadTitleEl.textContent = thread.title;
         postsContainerEl.innerHTML = "";
 
@@ -966,15 +1250,29 @@
             postEl.id = `post-${post.num}`;
 
             const isSage = post.email && post.email.toLowerCase() === "sage";
-            const authorClass = isSage ? "post-author sage-mail" : "post-author";
+            let authorClass = "post-author";
+            if (post.isAdmin) {
+                authorClass = "post-author admin-author";
+            } else if (isSage) {
+                authorClass = "post-author sage-mail";
+            }
+
+            const bodyHtml = post.redacted
+                ? `<span class="redacted-text">${escapeHtml(post.text)}</span>`
+                : formatPostText(post.text);
+
+            const modControlsHtml = modActive && post.dbKey
+                ? `<span class="post-mod-actions">[<a href="#" class="btn-redact">Зачистить</a>] [<a href="#" class="btn-delete">Удалить</a>]</span>`
+                : "";
 
             postEl.innerHTML = `
                 <div class="post-meta">
                     <span class="post-num" data-num="${post.num}" title="Нажмите, чтобы ответить на пост >>${post.num}">${post.num} :</span>
                     <span class="${authorClass}">${escapeHtml(post.author)}</span>
                     <span class="post-date-id">: ${escapeHtml(post.date)} ID:${escapeHtml(post.uid)}</span>
+                    ${modControlsHtml}
                 </div>
-                <div class="post-body">${formatPostText(post.text)}</div>
+                <div class="post-body">${bodyHtml}</div>
             `;
 
             const numEl = postEl.querySelector(".post-num");
@@ -983,6 +1281,23 @@
                 replyTextEl.value += `${prefix}>>${post.num}\n`;
                 replyTextEl.focus();
             });
+
+            if (modActive && post.dbKey) {
+                const redactBtn = postEl.querySelector(".btn-redact");
+                const deleteBtn = postEl.querySelector(".btn-delete");
+                if (redactBtn) {
+                    redactBtn.addEventListener("click", (e) => {
+                        e.preventDefault();
+                        redactPost(thread.id, post.dbKey, post.num);
+                    });
+                }
+                if (deleteBtn) {
+                    deleteBtn.addEventListener("click", (e) => {
+                        e.preventDefault();
+                        deletePost(thread.id, post.dbKey, post.num);
+                    });
+                }
+            }
 
             postsContainerEl.appendChild(postEl);
         });
@@ -1001,13 +1316,17 @@
                 if (!targetPost) {
                     quotePreviewEl.innerHTML = `<div style="color:#CC0000;">Пост &gt;&gt;${targetNum} не найден.</div>`;
                 } else {
+                    const authorClass = targetPost.isAdmin ? "post-author admin-author" : "post-author";
+                    const bodyHtml = targetPost.redacted
+                        ? `<span class="redacted-text">${escapeHtml(targetPost.text)}</span>`
+                        : formatPostText(targetPost.text);
                     quotePreviewEl.innerHTML = `
                         <div class="post-meta">
                             <b>${targetPost.num} :</b>
-                            <span class="post-author">${escapeHtml(targetPost.author)}</span>
+                            <span class="${authorClass}">${escapeHtml(targetPost.author)}</span>
                             <span class="post-date-id">: ${escapeHtml(targetPost.date)} ID:${escapeHtml(targetPost.uid)}</span>
                         </div>
-                        <div class="post-body">${formatPostText(targetPost.text)}</div>
+                        <div class="post-body">${bodyHtml}</div>
                     `;
                 }
                 quotePreviewEl.style.display = "block";
@@ -1062,6 +1381,15 @@
         quotePreviewEl.style.top = top + "px";
     }
 
+    function generateRandomUid() {
+        const chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+        let res = "";
+        for (let i = 0; i < 7; i++) {
+            res += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+        return res;
+    }
+
     function getUserId() {
         const storageKey = `3ch_uid_${POST_DATE_PREFIX}`;
         try {
@@ -1069,12 +1397,7 @@
             if (saved) return saved;
         } catch (_) {}
 
-        const chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-        let res = "";
-        for (let i = 0; i < 7; i++) {
-            res += chars.charAt(Math.floor(Math.random() * chars.length));
-        }
-
+        const res = generateRandomUid();
         try {
             localStorage.setItem(storageKey, res);
         } catch (_) {}
@@ -1087,6 +1410,89 @@
         const mm = String(now.getMinutes()).padStart(2, "0");
         return `${POST_DATE_PREFIX} ${hh}:${mm}`;
     }
+
+    function openModModal() {
+        modLoginErrorEl.textContent = "";
+        modLoginPassEl.value = "";
+        modModalOverlayEl.style.display = "flex";
+        modLoginEmailEl.focus();
+    }
+
+    function closeModModal() {
+        modModalOverlayEl.style.display = "none";
+    }
+
+    copyrightTriggerEl.addEventListener("dblclick", () => {
+        if (!isModerator()) {
+            openModModal();
+        }
+    });
+
+    btnModCancelEl.addEventListener("click", closeModModal);
+
+    modModalOverlayEl.addEventListener("click", (e) => {
+        if (e.target === modModalOverlayEl) closeModModal();
+    });
+
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modModalOverlayEl.style.display === "flex") {
+            closeModModal();
+        }
+    });
+
+    modLoginFormEl.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const email = modLoginEmailEl.value.trim();
+        const password = modLoginPassEl.value;
+
+        if (!FIREBASE_API_KEY || FIREBASE_API_KEY === "ВСТАВЬ_СЮДА_WEB_API_KEY") {
+            modLoginErrorEl.textContent = "Ошибка: не указан FIREBASE_API_KEY в коде.";
+            return;
+        }
+
+        btnModSubmitEl.disabled = true;
+        modLoginErrorEl.textContent = "Проверка...";
+
+        try {
+            const res = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${encodeURIComponent(FIREBASE_API_KEY)}`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    email: email,
+                    password: password,
+                    returnSecureToken: true
+                })
+            });
+            const data = await res.json();
+            if (!res.ok) {
+                throw new Error(data.error && data.error.message ? data.error.message : "AUTH_ERROR");
+            }
+            saveModSession({
+                email: data.email,
+                idToken: data.idToken,
+                refreshToken: data.refreshToken,
+                expiresAt: Date.now() + (parseInt(data.expiresIn, 10) || 3600) * 1000
+            });
+            closeModModal();
+            updateModUI();
+        } catch (err) {
+            modLoginErrorEl.textContent = "Неверный e-mail или пароль.";
+        } finally {
+            btnModSubmitEl.disabled = false;
+        }
+    });
+
+    btnModLogoutEl.addEventListener("click", () => {
+        saveModSession(null);
+        modAsAdminEl.checked = false;
+        modCustomDateEl.value = "";
+        modCustomUidEl.value = "";
+        updateModUI();
+    });
+
+    btnGenUidEl.addEventListener("click", () => {
+        modCustomUidEl.value = generateRandomUid();
+    });
 
     replySageEl.addEventListener("change", () => {
         if (replySageEl.checked) {
@@ -1111,19 +1517,36 @@
         }
 
         const thread = getActiveThread();
+        const modActive = isModerator();
+        const asAdmin = modActive && modAsAdminEl.checked;
         const email = replySageEl.checked ? "sage" : replyEmailEl.value.trim();
-        const baseAuthor = replyNameEl.value.trim() || "Безымянный@Сэндай";
+        const rawName = replyNameEl.value.trim();
+
+        let baseAuthor;
+        if (asAdmin) {
+            baseAuthor = rawName ? (rawName.startsWith("★") ? rawName : `★${rawName}`) : "★Администрация 3ch";
+        } else {
+            baseAuthor = rawName || "Безымянный@Сэндай";
+        }
+
         const author = email.toLowerCase() === "sage" && !baseAuthor.includes("[sage]")
             ? `${baseAuthor} [sage]`
             : baseAuthor;
 
+        const customDate = modActive ? modCustomDateEl.value.trim() : "";
+        const customUid = modActive ? modCustomUidEl.value.trim() : "";
+
         const payload = {
             author: author,
             email: email,
-            date: getSendaiDateString(),
-            uid: getUserId(),
+            date: customDate || getSendaiDateString(),
+            uid: customUid || (asAdmin ? "ADMIN" : getUserId()),
             text: text
         };
+
+        if (asAdmin) {
+            payload.isAdmin = true;
+        }
 
         btnSubmitEl.disabled = true;
         formStatusEl.style.color = "#555555";
@@ -1131,7 +1554,14 @@
 
         try {
             if (dbBaseUrl) {
-                const res = await fetch(`${dbBaseUrl}/threads/${thread.id}/posts.json`, {
+                let url = `${dbBaseUrl}/threads/${thread.id}/posts.json`;
+                if (modActive) {
+                    const token = await getValidIdToken();
+                    if (token) {
+                        url += `?auth=${encodeURIComponent(token)}`;
+                    }
+                }
+                const res = await fetch(url, {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify(payload)
@@ -1182,6 +1612,9 @@
         replyEmailEl.value = "";
         replySageEl.checked = false;
         replyTextEl.value = "";
+        modCustomDateEl.value = "";
+        modCustomUidEl.value = "";
+        modAsAdminEl.checked = false;
         formStatusEl.textContent = "";
     });
 
@@ -1217,7 +1650,7 @@
 
     try {
         renderThreadList();
-        renderActiveThread();
+        updateModUI();
         subscribeToThread(activeThreadId);
         updateRealVisitCounter();
     } catch (err) {
