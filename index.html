@@ -572,6 +572,7 @@
     const FIREBASE_DB_URL = "https://chjp-afb05-default-rtdb.europe-west1.firebasedatabase.app";
     const SITE_DATE = "2000/04/12 (Ср)";
     const POST_DATE_PREFIX = "00/04/12";
+    const BASE_VISITS = 48219;
 
     const threadsData = [
         {
@@ -887,6 +888,26 @@
         }
     }
 
+    async function updateRealVisitCounter() {
+        if (!dbBaseUrl) return;
+        try {
+            const res = await fetch(`${dbBaseUrl}/stats.json`, {
+                method: "PATCH",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ visits: { ".sv": { increment: 1 } } })
+            });
+            if (!res.ok) return;
+            const data = await res.json();
+            if (typeof data.visits === "number") {
+                const formatted = String(BASE_VISITS + data.visits).padStart(7, "0");
+                visitCounterEl.textContent = formatted;
+                if (headerCounterEl) headerCounterEl.textContent = formatted;
+            }
+        } catch (err) {
+            console.error("Counter error:", err);
+        }
+    }
+
     function renderThreadList() {
         threadListEl.innerHTML = "";
         threadsData.forEach((thread, idx) => {
@@ -1177,10 +1198,6 @@
 
     document.getElementById("btn-refresh").addEventListener("click", (e) => {
         e.preventDefault();
-        const currentCount = parseInt(visitCounterEl.textContent, 10) || 48219;
-        const nextVal = String(currentCount + 1).padStart(7, "0");
-        visitCounterEl.textContent = nextVal;
-        if (headerCounterEl) headerCounterEl.textContent = nextVal;
         loadRemotePosts(activeThreadId);
         renderActiveThread();
     });
@@ -1202,6 +1219,7 @@
         renderThreadList();
         renderActiveThread();
         subscribeToThread(activeThreadId);
+        updateRealVisitCounter();
     } catch (err) {
         console.error("Ошибка инициализации 3ch:", err);
     }
