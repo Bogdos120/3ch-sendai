@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3ちゃんねる [3ch.ne.jp] - Оккультизм / Слухи Тохоку</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 8px;
+            background-color: #EFEFEF;
+            background-image: radial-gradient(#DFDFDF 1px, transparent 1px);
+            background-size: 4px 4px;
+            color: #000000;
+            font-family: "MS PGothic", "Verdana", "Tahoma", Arial, sans-serif;
+            font-size: 13px;
+            line-height: 1.45;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: #0000EE;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        a:visited {
+            color: #551A8B;
+        }
+
+        a:hover {
+            color: #FF0000;
+        }
+
+        hr {
+            border: 0;
+            border-top: 1px solid #999999;
+            border-bottom: 1px solid #FFFFFF;
+            margin: 10px 0;
+        }
+
+        button, input[type="submit"], input[type="button"] {
+            font-family: "MS PGothic", "Tahoma", Arial, sans-serif;
+            font-size: 12px;
+            color: #000000;
+            background-color: #D4D0C8;
+            border: 2px outset #FFFFFF;
+            padding: 2px 8px;
+            cursor: pointer;
+        }
+
+        button:active, input[type="submit"]:active, input[type="button"]:active {
+            border-style: inset;
+            padding: 3px 7px 1px 9px;
+        }
+
+        button:disabled {
+            color: #666666;
+            cursor: wait;
+        }
+
+        input[type="text"], textarea {
+            font-family: "MS PGothic", "Courier New", monospace;
+            font-size: 13px;
+            background-color: #FFFFFF;
+            color: #000000;
+            border: 2px inset #999999;
+            padding: 2px 4px;
+        }
+
+        .page-wrapper {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .top-bar {
+            background-color: #DFDFDF;
+            border: 1px solid #999999;
+            padding: 4px 8px;
+            font-size: 12px;
+            margin-bottom: 8px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .board-nav {
+            font-weight: bold;
+        }
+
+        .board-nav a {
+            margin-right: 4px;
+            text-decoration: none;
+        }
+
+        .board-nav a:hover {
+            text-decoration: underline;
+        }
+
+        .board-nav a.active-board {
+            color: #CC0000;
+            text-decoration: underline;
+        }
+
+        .header-box {
+            background-color: #F7F7F7;
+            border: 1px solid #999999;
+            padding: 8px 12px;
+            margin-bottom: 8px;
+        }
+
+        .header-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .header-table td {
+            vertical-align: middle;
+        }
+
+        .logo-title {
+            font-size: 22px;
+            font-weight: bold;
+            color: #800000;
+            letter-spacing: 1px;
+            margin: 0;
+        }
+
+        .logo-subtitle {
+            font-size: 11px;
+            color: #555555;
+            font-family: "Courier New", monospace;
+        }
+
+        .mona-ascii {
+            font-family: "MS PGothic", "Courier New", monospace;
+            font-size: 12px;
+            line-height: 1.15;
+            white-space: pre;
+            color: #222222;
+            margin: 0;
+            padding-right: 12px;
+        }
+
+        .board-notice {
+            display: none;
+            background-color: #FFFFCC;
+            border: 1px solid #CC9900;
+            padding: 4px 8px;
+            margin-bottom: 8px;
+            font-size: 12px;
+            color: #663300;
+        }
+
+        .connection-error-box {
+            display: none;
+            background-color: #FFF0F0;
+            border: 2px solid #CC0000;
+            padding: 8px 10px;
+            margin-bottom: 10px;
+            font-family: "Courier New", "MS PGothic", monospace;
+            font-size: 12px;
+            color: #990000;
+        }
+
+        .connection-error-box b {
+            color: #CC0000;
+        }
+
+        .thread-list-box {
+            background-color: #CCFFCC;
+            border: 1px solid #669966;
+            padding: 8px 10px;
+            margin-bottom: 12px;
+        }
+
+        .thread-list-header {
+            font-weight: bold;
+            color: #006600;
+            border-bottom: 1px solid #669966;
+            padding-bottom: 4px;
+            margin-bottom: 6px;
+            font-size: 13px;
+        }
+
+        .thread-list-items {
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .thread-link {
+            display: inline-block;
+            margin-right: 12px;
+            color: #0000EE;
+            text-decoration: underline;
+        }
+
+        .thread-link.active-thread {
+            font-weight: bold;
+            color: #CC0000;
+            background-color: #FFFF99;
+            padding: 0 3px;
+            border: 1px dotted #CC0000;
+            text-decoration: none;
+        }
+
+        .thread-container {
+            background-color: #EFEFEF;
+            border: 1px solid #CCCCCC;
+            padding: 10px 14px;
+            margin-bottom: 12px;
+        }
+
+        .thread-toolbar {
+            background-color: #E2E2E2;
+            border: 1px solid #AAAAAA;
+            padding: 5px 8px;
+            margin-bottom: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+        }
+
+        .thread-controls a {
+            margin-right: 6px;
+            font-weight: bold;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+
+        .thread-title {
+            color: #CC0000;
+            font-size: 18px;
+            font-weight: bold;
+            margin: 6px 0 12px 0;
+            padding-bottom: 4px;
+            border-bottom: 1px dashed #999999;
+        }
+
+        .post {
+            margin-bottom: 14px;
+            padding: 4px 6px;
+            transition: background-color 0.25s;
+        }
+
+        .post.highlight {
+            background-color: #FFFFCC;
+            outline: 1px solid #CCCC66;
+        }
+
+        .post-meta {
+            font-size: 12px;
+            margin-bottom: 4px;
+            word-wrap: break-word;
+        }
+
+        .post-num {
+            color: #000000;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .post-num:hover {
+            color: #FF0000;
+            text-decoration: underline;
+        }
+
+        .post-author {
+            color: #008000;
+            font-weight: bold;
+        }
+
+        .post-author.sage-mail {
+            color: #0000EE;
+            text-decoration: underline;
+        }
+
+        .post-date-id {
+            font-family: "Courier New", monospace;
+            font-size: 12px;
+            color: #333333;
+        }
+
+        .post-body {
+            margin-left: 26px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-size: 13px;
+            color: #111111;
+        }
+
+        .quote-line {
+            color: #008000;
+        }
+
+        .anchor-link {
+            color: #0000EE;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        .empty-filter-msg {
+            padding: 12px;
+            background-color: #FFFFCC;
+            border: 1px solid #999999;
+            font-size: 12px;
+        }
+
+        #quote-preview {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            max-width: 480px;
+            background-color: #F4F4E8;
+            border: 2px outset #999999;
+            padding: 8px 10px;
+            font-size: 12px;
+            box-shadow: 3px 3px 0px rgba(0, 0, 0, 0.25);
+            pointer-events: none;
+        }
+
+        #quote-preview .post-body {
+            margin-left: 14px;
+            font-size: 12px;
+        }
+
+        .reply-box {
+            background-color: #E6E6E6;
+            border: 1px solid #999999;
+            padding: 10px 12px;
+            margin-top: 10px;
+        }
+
+        .reply-title {
+            font-weight: bold;
+            font-size: 13px;
+            margin-bottom: 6px;
+            color: #333333;
+        }
+
+        .reply-table {
+            width: 100%;
+            max-width: 600px;
+            border-collapse: collapse;
+        }
+
+        .reply-table td {
+            padding: 3px 4px;
+            vertical-align: top;
+            font-size: 12px;
+        }
+
+        .reply-table td.label-col {
+            width: 85px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .reply-table input[type="text"] {
+            width: 100%;
+            max-width: 240px;
+        }
+
+        .reply-table textarea {
+            width: 100%;
+            height: 95px;
+            resize: vertical;
+        }
+
+        .form-status {
+            margin-top: 6px;
+            font-size: 12px;
+            color: #CC0000;
+            font-weight: bold;
+            min-height: 16px;
+        }
+
+        .footer {
+            margin-top: 14px;
+            padding: 8px;
+            border-top: 1px solid #999999;
+            text-align: center;
+            font-size: 11px;
+            color: #444444;
+        }
+
+        .counter-box {
+            display: inline-block;
+            background-color: #000000;
+            color: #00FF00;
+            font-family: "Courier New", monospace;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            padding: 2px 6px;
+            border: 2px inset #666666;
+            margin: 4px 0;
+        }
+
+        .badges-row {
+            margin: 6px 0;
+        }
+
+        .retro-badge {
+            display: inline-block;
+            background-color: #D4D0C8;
+            border: 1px outset #FFFFFF;
+            padding: 1px 5px;
+            margin: 2px;
+            font-family: "Courier New", monospace;
+            font-size: 10px;
+            color: #000000;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 4px;
+                font-size: 12px;
+            }
+            .post-body {
+                margin-left: 10px;
+            }
+            .mona-ascii {
+                display: none;
+            }
+            .thread-container {
+                padding: 8px;
+            }
+            #quote-preview {
+                max-width: 90vw;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="page-wrapper" id="top">
+    <div class="top-bar">
+        <div class="board-nav" id="board-nav">
+            [<a href="#top" data-board="sendai">Тохоку / Сэндай</a>]
+            [<a href="#top" data-board="occult" class="active-board">Оккультизм</a>]
+            [<a href="#top" data-board="games">Игры</a>]
+            [<a href="#top" data-board="news">Новости</a>]
+            [<a href="#top" data-board="school">Школа</a>]
+            [<a href="#top" data-board="cyber">Кибер</a>]
+        </div>
+        <div style="font-family: 'Courier New', monospace; font-size: 11px; color: #555;">
+            Сэндай (Тохоку) | <span id="top-date">2000/04/12 (Ср)</span>
+        </div>
+    </div>
+
+    <div class="board-notice" id="board-notice"></div>
+
+    <div class="header-box">
+        <table class="header-table">
+            <tr>
+                <td style="width: 1%;">
+<pre class="mona-ascii">  ∧＿∧
+ （ ´∀｀） ＜ Добро пожаловать на 3ch!
+ （    ）
+ ｜ ｜ |
+ （_＿）＿）</pre>
+                </td>
+                <td>
+                    <h1 class="logo-title">3ちゃんねる (3ch) — Доска: Оккультизм и слухи [Тохоку / Сэндай]</h1>
+                    <div class="logo-subtitle">
+                        Анонимный текстборд «Сантян» | Вы посетитель № <span id="header-counter">0048219</span> | Сервер: <span id="header-date">2000/04/12 (Ср)</span>
+                    </div>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="thread-list-box" id="thread-list-anchor">
+        <div class="thread-list-header">
+            ■ Список тредов раздела: Оккультизм / Слухи Тохоку (スレッド一覧)
+        </div>
+        <div class="thread-list-items" id="thread-list"></div>
+    </div>
+
+    <div class="connection-error-box" id="thread-error-box"></div>
+
+    <div class="thread-container">
+        <div class="thread-toolbar">
+            <div class="thread-controls">
+                <a href="#thread-list-anchor">[К списку тредов]</a>
+                <a href="#reply-form-anchor">[Вниз]</a>
+                <a href="#" id="btn-refresh">[Обновить]</a>
+            </div>
+            <div class="search-box">
+                <label for="search-input">Поиск по треду:</label>
+                <input type="text" id="search-input" placeholder="слово или ID..." size="18">
+                <button type="button" id="btn-clear-search">Сброс</button>
+            </div>
+        </div>
+
+        <div class="thread-title" id="thread-title"></div>
+        <div id="posts-container"></div>
+
+        <hr>
+
+        <div class="reply-box" id="reply-form-anchor">
+            <div class="reply-title">Написать ответ в тред (書き込む)</div>
+            <form id="reply-form">
+                <table class="reply-table">
+                    <tr>
+                        <td class="label-col">Имя:</td>
+                        <td>
+                            <input type="text" id="reply-name" maxlength="60" placeholder="Безымянный@Сэндай">
+                            <span style="font-size: 11px; color: #555;">(по умолч. Безымянный@Сэндай)</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="label-col">E-mail:</td>
+                        <td>
+                            <input type="text" id="reply-email" maxlength="40" placeholder="sage">
+                            <label style="font-size: 11px; color: #333; margin-left: 6px; cursor: pointer;">
+                                <input type="checkbox" id="reply-sage"> sage (не поднимать тред)
+                            </label>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="label-col">Сообщение:</td>
+                        <td>
+                            <textarea id="reply-text" maxlength="2000" placeholder="Введите текст ответа... Кликните на номер поста выше, чтобы вставить >>N"></textarea>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td>
+                            <button type="submit" id="btn-submit">Написать</button>
+                            <button type="button" id="btn-reset-form">Очистить</button>
+                        </td>
+                    </tr>
+                </table>
+                <div class="form-status" id="form-status"></div>
+            </form>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div>Вы посетитель № <span class="counter-box" id="visit-counter">0048219</span></div>
+        <div class="badges-row">
+            <span class="retro-badge">Internet Exploder 5.0</span>
+            <span class="retro-badge">Netscrape 4.7</span>
+            <span class="retro-badge">WinDoze 98 / 800×600</span>
+        </div>
+        <div>
+            Оптимизировано под Internet Exploder 5.0 / Netscrape 4.7 | WinDoze 98 | 800×600 | Все права на бред принадлежат анонимам (c) 1999–2000 3ch
+        </div>
+    </div>
+</div>
+
+<div id="quote-preview"></div>
+
+<script>
+    const FIREBASE_DB_URL = "";
+    const SITE_DATE = "2000/04/12 (Ср)";
+    const POST_DATE_PREFIX = "00/04/12";
+
+    const threadsData = [
+        {
+            id: 1,
+            available: true,
+            title: "[Сэндай] Чё за фигня со «спящими»? Уже не первый случай",
+            posts: [
+                {
+                    num: 1,
+                    author: "Безымянный@Сэндай",
+                    date: "00/04/10 23:41",
+                    uid: "a9fK21x",
+                    text: "Кто из Сэндая, вы видели в газетах про этот «синдром сонного паралича»? В январе ещё строчку тиснули, я думал утка, а позавчера соседа по общаге скорая забрала. Тупо не проснулся утром. Говорят по городу уже человек десять так слегло. Кто чё слышал?"
+                },
+                {
+                    num: 2,
+                    author: "Безымянный@Сэндай",
+                    date: "00/04/10 23:44",
+                    uid: "mP02zQa",
+                    text: ">>1\nбаг 2000 года до мозгов добрался наконец www расходимся"
+                },
+                {
+                    num: 3,
+                    author: "Безымянный@Сэндай",
+                    date: "00/04/10 23:46",
+                    uid: "xR77vLn",
+                    text: "это новые вышки для мобилок с e-mode от DoKoMo. в Токио их полгода гоняли, теперь до нашей деревни дотащили. волны бьют ровно по частоте сна, мозг тупо вырубает. можете ржать но я на ночь мобилу в микроволновку кладу (выключенную естессно)"
+                },
+                {
+                    num: 4,
+                    author: "Безымянный@Сэндай",
+                    date: "00/04/10 23:51",
+                    uid: "kT44bWq",
+                    text: ">>1\nвесной всегда крыша едет, а газетёнкам писать не о чем. в марте PayStation 2 Max вышла, школота и задроты не спят сутками, а потом мамка разбудить не может и скорую вызывает. «синдром» лол"
+                },
+                {
+                    num: 5,
+                    author: "Безымянный@Сэндай",
+                    date: "00/04/11 00:03",
+                    uid: "jN81cDe",
+                    text: ">>4\nага, и деды 60-летние тоже всю ночь в PayStation 2 Max режутся? у меня мать в регистратуре сидит, говорит там вперемешку. и школьники, и офисные, и пенсионер один был."
+                },
+                {
+                    num: 6,
+                    author: "Безымянный@Сэндай",
+                    date: "00/04/11 00:12",
+                    uid: "pL19sVz",
+                    text: "вы как хотите а я слышал это макурагаэси или баку. помните в прошлом году дорогу в старом районе расширяли и снесли мелкое святилище? вот и прилетело. кто спит головой на север, у того душу и тянет"
+                },
+                {
+                    num: 7,
+                    author: "Безымянный@Сэндай",
+                    date: "00/04/11 00:16",
+                    uid: "kT44bWq",
+                    text: ">>6\nоккульт-шизы подтянулись (´∀`) дед, иди спать уже"
+                },
+                {
+                    num: 8,
+                    author: "Безымянный@Сэндай",
+                    date: "00/04/11 00:34",
+                    uid: "vH53wKm",
+                    text: "зря ржёте. у меня мужик из соседнего отдела так в больницу уехал в марте. самое стрёмное было не то что он не проснулся, а последняя неделя до этого.\nон полгода дёрганый ходил, орал на всех из-за отчётов, глушил дешёвый кофе Bess из автомата по пять банок в день. а тут дня за три стал как шёлковый. не весёлый, а какой-то ровный. сидит, в стену смотрит, улыбается чуть-чуть. зовёшь его по имени, он секунды две тупит и только потом голову поворачивает, как будто через стекло слышит. в среду вообще доказывал мне в обед, что уже сдал бумаги утром, хотя приполз на работу только к десяти. сам потом бурчал, что ему три утра подряд снилось будто он встал, умылся и доехал до офиса, а потом глаза открывает и опять дома на футоне.\nв четверг жена уже не смогла добудиться. лежит в стационаре. температуры нет, анализы чистые, пульс ровный как у здорового. просто не включается."
+                },
+                {
+                    num: 9,
+                    author: "Безымянный@Сэндай",
+                    date: "00/04/11 00:41",
+                    uid: "qW90eRt",
+                    text: ">>8\nна пасту похоже. но если правда, может он просто словил жёсткий срыв от переработки?"
+                },
+                {
+                    num: 10,
+                    author: "Безымянный@Сэндай",
+                    date: "00/04/11 00:48",
+                    uid: "zC62uIo",
+                    text: ">>9\nпри срыве людей трясёт, а тут чел просто тихий стал. да сейчас у всех нервы ни к чёрту — вон в Токио у «Киридзё» осенью 99-го какой-то мутный кипиш случился, кучу народу разом сократили без нормальных объяснений. везде бардак, вот народ и ломается."
+                },
+                {
+                    num: 11,
+                    author: "Безымянный@Сэндай",
+                    date: "00/04/11 01:02",
+                    uid: "bM31nYp",
+                    text: ">>10\nну да, сравнивать сокращения в Токио с тем, что люди в Сэндае тупо не просыпаются — гениально www хотя про «Киридзё» я тоже слышал, знакомого оттуда в ноябре попёрли. говорит, там в компании была какая-то резкая внутренняя чистка, половину отделов перетряхнули и всем велели держать язык за зубами."
+                },
+                {
+                    num: 12,
+                    author: "Безымянный@Сэндай [sage]",
+                    email: "sage",
+                    date: "00/04/11 01:17",
+                    uid: "sD08fGh",
+                    text: "я медбрат, больницу называть не буду.\n>>8 всё примерно так и есть. это вообще не обычный сонный паралич, газетчики тупо прилепили красивое слово. при обычном тебя держит пару минут, сердце колотится, ты в панике. а у этих ни паники, ни температуры, ничего. анализы чистые, травм нет, организм ведёт себя так будто человеку офигенно спокойно, только мозг застревает в фазе снов и не выходит. врачи сами не знают, что в карту писать."
+                },
+                {
+                    num: 13,
+                    author: "Безымянный@Сэндай",
+                    date: "00/04/11 01:25",
+                    uid: "tY47kLm",
+                    text: "а про сами сны кто слышал? у меня двоюродный брат на прошлой неделе чуть не уехал так же, еле дотолкались когда уже скорую ждали. он потом два дня сам не свой ходил — говорил, снился вроде как наш старый двор и его школа из детства, всё знакомое до мелочей, только какое-то перекошенное: люди вокруг молчат или без лиц, часы на стене стоят, а свет один и тот же, как в застывшей фотке."
+                },
+                {
+                    num: 14,
+                    author: "Безымянный@Сэндай",
+                    date: "00/04/11 01:29",
+                    uid: "mP02zQa",
+                    text: ">>13\nтвой брат тупо надышался клеем перед телеком www\nвсё, тред скатился в сочинения школьников, я спать"
+                },
+                {
+                    num: 15,
+                    author: "Безымянный@Сэндай",
+                    date: "00/04/11 01:44",
+                    uid: "rK11xCv",
+                    text: "слушайте, а как вообще словить этот режим, чтоб на работе перестать беситься и спать как убитый? мне б на пару дней пригодилось www"
+                },
+                {
+                    num: 16,
+                    author: "Безымянный@Сэндай",
+                    date: "00/04/12 09:12",
+                    uid: "a9fK21x",
+                    text: ">>15\nдурак что ли. сегодня утром слышал, ещё одного студента из общаги скорая забрала. правда нет, хз, но чёт уже не смешно."
+                }
+            ]
+        },
+        {
+            id: 2,
+            available: false,
+            postCount: 7,
+            title: "[Игры / Железо] Кто уже урвал PayStation 2 Max в Сэндае?",
+            posts: []
+        },
+        {
+            id: 3,
+            available: false,
+            postCount: 7,
+            title: "[Сэндай] Ночью в старом районе странный гул на радио",
+            posts: []
+        },
+        {
+            id: 4,
+            available: false,
+            postCount: 6,
+            title: "[Слухи / Школы] Кто из Киэнкана? Чё у вас там с пропажей?",
+            posts: []
+        }
+    ];
+
+    const dbBaseUrl = FIREBASE_DB_URL.trim().replace(/\/+$/, "");
+    let activeThreadId = 1;
+    let currentFilter = "";
+    const remotePostsByThread = {};
+    const remoteSnapshots = {};
+    let activeEventSource = null;
+    let pollTimer = null;
+
+    const topDateEl = document.getElementById("top-date");
+    const headerDateEl = document.getElementById("header-date");
+    const threadListEl = document.getElementById("thread-list");
+    const threadErrorBoxEl = document.getElementById("thread-error-box");
+    const threadTitleEl = document.getElementById("thread-title");
+    const postsContainerEl = document.getElementById("posts-container");
+    const searchInputEl = document.getElementById("search-input");
+    const quotePreviewEl = document.getElementById("quote-preview");
+    const replyFormEl = document.getElementById("reply-form");
+    const replyNameEl = document.getElementById("reply-name");
+    const replyEmailEl = document.getElementById("reply-email");
+    const replySageEl = document.getElementById("reply-sage");
+    const replyTextEl = document.getElementById("reply-text");
+    const btnSubmitEl = document.getElementById("btn-submit");
+    const formStatusEl = document.getElementById("form-status");
+    const boardNoticeEl = document.getElementById("board-notice");
+    const visitCounterEl = document.getElementById("visit-counter");
+    const headerCounterEl = document.getElementById("header-counter");
+
+    topDateEl.textContent = SITE_DATE;
+    headerDateEl.textContent = SITE_DATE;
+
+    function escapeHtml(str) {
+        return String(str)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+    }
+
+    function formatPostText(rawText) {
+        const escaped = escapeHtml(rawText);
+        const lines = escaped.split("\n");
+
+        const formattedLines = lines.map(line => {
+            let processed = line.replace(/&gt;&gt;(\d+)/g, (match, num) => {
+                return `<a class="anchor-link" data-target="${num}">&gt;&gt;${num}</a>`;
+            });
+
+            if (/^&gt;(?!&gt;)/.test(line)) {
+                processed = `<span class="quote-line">${processed}</span>`;
+            }
+
+            return processed;
+        });
+
+        return formattedLines.join("\n");
+    }
+
+    function getActiveThread() {
+        return threadsData.find(t => t.id === activeThreadId) || threadsData[0];
+    }
+
+    function getMergedPosts(thread) {
+        const remoteMap = remotePostsByThread[thread.id] || {};
+        const remoteList = Object.keys(remoteMap)
+            .sort()
+            .map(key => remoteMap[key])
+            .filter(item => item && typeof item.text === "string");
+
+        const baseCount = thread.posts.length;
+        const numberedRemote = remoteList.map((post, idx) => ({
+            num: baseCount + idx + 1,
+            author: post.author || "Безымянный@Сэндай",
+            email: post.email || "",
+            date: post.date || getSendaiDateString(),
+            uid: post.uid || "anon000",
+            text: post.text
+        }));
+
+        return thread.posts.concat(numberedRemote);
+    }
+
+    function applyRemoteData(threadId, data) {
+        const normalized = data && typeof data === "object" ? data : {};
+        const snapshot = JSON.stringify(normalized);
+        if (remoteSnapshots[threadId] === snapshot) {
+            return false;
+        }
+        remoteSnapshots[threadId] = snapshot;
+        remotePostsByThread[threadId] = normalized;
+        if (threadId === activeThreadId) {
+            renderThreadList();
+            renderActiveThread();
+        }
+        return true;
+    }
+
+    async function loadRemotePosts(threadId) {
+        if (!dbBaseUrl) return;
+        try {
+            const res = await fetch(`${dbBaseUrl}/threads/${threadId}/posts.json`, {
+                cache: "no-store"
+            });
+            if (!res.ok) return;
+            const data = await res.json();
+            applyRemoteData(threadId, data);
+        } catch (err) {
+            console.error("Sync error:", err);
+        }
+    }
+
+    function startPolling(threadId) {
+        if (pollTimer) clearInterval(pollTimer);
+        pollTimer = setInterval(() => {
+            if (activeThreadId === threadId) {
+                loadRemotePosts(threadId);
+            }
+        }, 8000);
+    }
+
+    function subscribeToThread(threadId) {
+        if (activeEventSource) {
+            activeEventSource.close();
+            activeEventSource = null;
+        }
+        if (pollTimer) {
+            clearInterval(pollTimer);
+            pollTimer = null;
+        }
+        if (!dbBaseUrl) return;
+
+        loadRemotePosts(threadId);
+
+        if (typeof EventSource === "undefined") {
+            startPolling(threadId);
+            return;
+        }
+
+        try {
+            const es = new EventSource(`${dbBaseUrl}/threads/${threadId}/posts.json`);
+            activeEventSource = es;
+
+            es.addEventListener("put", (e) => {
+                try {
+                    const msg = JSON.parse(e.data);
+                    if (msg.path === "/") {
+                        applyRemoteData(threadId, msg.data);
+                    } else {
+                        loadRemotePosts(threadId);
+                    }
+                } catch (_) {
+                    loadRemotePosts(threadId);
+                }
+            });
+
+            es.addEventListener("patch", () => {
+                loadRemotePosts(threadId);
+            });
+
+            es.onerror = () => {
+                es.close();
+                if (activeEventSource === es) {
+                    activeEventSource = null;
+                }
+                startPolling(threadId);
+            };
+        } catch (_) {
+            startPolling(threadId);
+        }
+    }
+
+    function renderThreadList() {
+        threadListEl.innerHTML = "";
+        threadsData.forEach((thread, idx) => {
+            const link = document.createElement("a");
+            link.href = "#";
+            link.className = "thread-link" + (thread.id === activeThreadId ? " active-thread" : "");
+            const count = thread.available ? getMergedPosts(thread).length : thread.postCount;
+            link.textContent = `${idx + 1}: ${thread.title} (${count})`;
+            link.addEventListener("click", (e) => {
+                e.preventDefault();
+                if (!thread.available) {
+                    threadErrorBoxEl.style.display = "block";
+                    threadErrorBoxEl.innerHTML = `<b>Ошибка соединения (504 Gateway Timeout / ERR_CONNECTION_RESET)</b><br>Не удалось загрузить тред «${escapeHtml(thread.title)}». Сервер 3ch.ne.jp не отвечает или линия dial-up перегружена. Попробуйте позже.`;
+                    return;
+                }
+                threadErrorBoxEl.style.display = "none";
+                activeThreadId = thread.id;
+                currentFilter = "";
+                searchInputEl.value = "";
+                formStatusEl.textContent = "";
+                renderThreadList();
+                renderActiveThread();
+                subscribeToThread(thread.id);
+            });
+            threadListEl.appendChild(link);
+        });
+    }
+
+    function renderActiveThread() {
+        const thread = getActiveThread();
+        const allPosts = getMergedPosts(thread);
+        threadTitleEl.textContent = thread.title;
+        postsContainerEl.innerHTML = "";
+
+        const query = currentFilter.trim().toLowerCase();
+        const filteredPosts = query
+            ? allPosts.filter(p =>
+                p.text.toLowerCase().includes(query) ||
+                p.author.toLowerCase().includes(query) ||
+                p.uid.toLowerCase().includes(query) ||
+                String(p.num) === query
+            )
+            : allPosts;
+
+        if (filteredPosts.length === 0) {
+            const msg = document.createElement("div");
+            msg.className = "empty-filter-msg";
+            msg.textContent = `По запросу «${currentFilter}» сообщений в этом треде не найдено.`;
+            postsContainerEl.appendChild(msg);
+            return;
+        }
+
+        filteredPosts.forEach(post => {
+            const postEl = document.createElement("div");
+            postEl.className = "post";
+            postEl.id = `post-${post.num}`;
+
+            const isSage = post.email && post.email.toLowerCase() === "sage";
+            const authorClass = isSage ? "post-author sage-mail" : "post-author";
+
+            postEl.innerHTML = `
+                <div class="post-meta">
+                    <span class="post-num" data-num="${post.num}" title="Нажмите, чтобы ответить на пост >>${post.num}">${post.num} :</span>
+                    <span class="${authorClass}">${escapeHtml(post.author)}</span>
+                    <span class="post-date-id">: ${escapeHtml(post.date)} ID:${escapeHtml(post.uid)}</span>
+                </div>
+                <div class="post-body">${formatPostText(post.text)}</div>
+            `;
+
+            const numEl = postEl.querySelector(".post-num");
+            numEl.addEventListener("click", () => {
+                const prefix = replyTextEl.value && !replyTextEl.value.endsWith("\n") ? "\n" : "";
+                replyTextEl.value += `${prefix}>>${post.num}\n`;
+                replyTextEl.focus();
+            });
+
+            postsContainerEl.appendChild(postEl);
+        });
+
+        bindAnchorEvents(allPosts);
+    }
+
+    function bindAnchorEvents(allPosts) {
+        const anchors = postsContainerEl.querySelectorAll(".anchor-link");
+
+        anchors.forEach(anchor => {
+            const targetNum = parseInt(anchor.getAttribute("data-target"), 10);
+
+            anchor.addEventListener("mouseenter", (e) => {
+                const targetPost = allPosts.find(p => p.num === targetNum);
+                if (!targetPost) {
+                    quotePreviewEl.innerHTML = `<div style="color:#CC0000;">Пост &gt;&gt;${targetNum} не найден.</div>`;
+                } else {
+                    quotePreviewEl.innerHTML = `
+                        <div class="post-meta">
+                            <b>${targetPost.num} :</b>
+                            <span class="post-author">${escapeHtml(targetPost.author)}</span>
+                            <span class="post-date-id">: ${escapeHtml(targetPost.date)} ID:${escapeHtml(targetPost.uid)}</span>
+                        </div>
+                        <div class="post-body">${formatPostText(targetPost.text)}</div>
+                    `;
+                }
+                quotePreviewEl.style.display = "block";
+                positionPreview(e);
+            });
+
+            anchor.addEventListener("mousemove", positionPreview);
+
+            anchor.addEventListener("mouseleave", () => {
+                quotePreviewEl.style.display = "none";
+            });
+
+            anchor.addEventListener("click", (e) => {
+                e.preventDefault();
+                let targetEl = document.getElementById(`post-${targetNum}`);
+                if (!targetEl && currentFilter) {
+                    currentFilter = "";
+                    searchInputEl.value = "";
+                    renderActiveThread();
+                    targetEl = document.getElementById(`post-${targetNum}`);
+                }
+
+                if (targetEl) {
+                    quotePreviewEl.style.display = "none";
+                    targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
+                    targetEl.classList.add("highlight");
+                    setTimeout(() => {
+                        targetEl.classList.remove("highlight");
+                    }, 2200);
+                }
+            });
+        });
+    }
+
+    function positionPreview(e) {
+        const offset = 14;
+        const winW = window.innerWidth;
+        const winH = window.innerHeight;
+        const rect = quotePreviewEl.getBoundingClientRect();
+
+        let left = e.clientX + offset;
+        let top = e.clientY + offset;
+
+        if (left + rect.width > winW - 10) {
+            left = Math.max(10, winW - rect.width - 10);
+        }
+        if (top + rect.height > winH - 10) {
+            top = Math.max(10, e.clientY - rect.height - offset);
+        }
+
+        quotePreviewEl.style.left = left + "px";
+        quotePreviewEl.style.top = top + "px";
+    }
+
+    function getUserId() {
+        const storageKey = `3ch_uid_${POST_DATE_PREFIX}`;
+        try {
+            const saved = localStorage.getItem(storageKey);
+            if (saved) return saved;
+        } catch (_) {}
+
+        const chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+        let res = "";
+        for (let i = 0; i < 7; i++) {
+            res += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+
+        try {
+            localStorage.setItem(storageKey, res);
+        } catch (_) {}
+        return res;
+    }
+
+    function getSendaiDateString() {
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, "0");
+        const mm = String(now.getMinutes()).padStart(2, "0");
+        return `${POST_DATE_PREFIX} ${hh}:${mm}`;
+    }
+
+    replySageEl.addEventListener("change", () => {
+        if (replySageEl.checked) {
+            replyEmailEl.value = "sage";
+        } else if (replyEmailEl.value.trim().toLowerCase() === "sage") {
+            replyEmailEl.value = "";
+        }
+    });
+
+    replyEmailEl.addEventListener("input", () => {
+        replySageEl.checked = replyEmailEl.value.trim().toLowerCase() === "sage";
+    });
+
+    replyFormEl.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const text = replyTextEl.value.trim();
+
+        if (!text) {
+            formStatusEl.style.color = "#CC0000";
+            formStatusEl.textContent = "Ошибка: введите текст сообщения!";
+            return;
+        }
+
+        const thread = getActiveThread();
+        const email = replySageEl.checked ? "sage" : replyEmailEl.value.trim();
+        const baseAuthor = replyNameEl.value.trim() || "Безымянный@Сэндай";
+        const author = email.toLowerCase() === "sage" && !baseAuthor.includes("[sage]")
+            ? `${baseAuthor} [sage]`
+            : baseAuthor;
+
+        const payload = {
+            author: author,
+            email: email,
+            date: getSendaiDateString(),
+            uid: getUserId(),
+            text: text
+        };
+
+        btnSubmitEl.disabled = true;
+        formStatusEl.style.color = "#555555";
+        formStatusEl.textContent = "Отправка на сервер...";
+
+        try {
+            if (dbBaseUrl) {
+                const res = await fetch(`${dbBaseUrl}/threads/${thread.id}/posts.json`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+                if (!res.ok) {
+                    throw new Error(`HTTP ${res.status}`);
+                }
+                await loadRemotePosts(thread.id);
+            } else {
+                const localKey = `local_${Date.now()}`;
+                const existing = Object.assign({}, remotePostsByThread[thread.id] || {});
+                existing[localKey] = payload;
+                applyRemoteData(thread.id, existing);
+            }
+
+            const allPosts = getMergedPosts(thread);
+            const lastNum = allPosts[allPosts.length - 1].num;
+
+            replyTextEl.value = "";
+            formStatusEl.style.color = "#006600";
+            formStatusEl.textContent = `Сообщение >>${lastNum} успешно опубликовано.`;
+            setTimeout(() => {
+                formStatusEl.textContent = "";
+                formStatusEl.style.color = "#CC0000";
+            }, 3000);
+
+            currentFilter = "";
+            searchInputEl.value = "";
+            renderThreadList();
+            renderActiveThread();
+
+            const newPostEl = document.getElementById(`post-${lastNum}`);
+            if (newPostEl) {
+                newPostEl.scrollIntoView({ behavior: "smooth", block: "center" });
+                newPostEl.classList.add("highlight");
+                setTimeout(() => newPostEl.classList.remove("highlight"), 2000);
+            }
+        } catch (err) {
+            formStatusEl.style.color = "#CC0000";
+            formStatusEl.textContent = "Ошибка соединения: не удалось отправить сообщение. Попробуйте ещё раз.";
+        } finally {
+            btnSubmitEl.disabled = false;
+        }
+    });
+
+    document.getElementById("btn-reset-form").addEventListener("click", () => {
+        replyNameEl.value = "";
+        replyEmailEl.value = "";
+        replySageEl.checked = false;
+        replyTextEl.value = "";
+        formStatusEl.textContent = "";
+    });
+
+    searchInputEl.addEventListener("input", (e) => {
+        currentFilter = e.target.value;
+        renderActiveThread();
+    });
+
+    document.getElementById("btn-clear-search").addEventListener("click", () => {
+        currentFilter = "";
+        searchInputEl.value = "";
+        renderActiveThread();
+    });
+
+    document.getElementById("btn-refresh").addEventListener("click", (e) => {
+        e.preventDefault();
+        const currentCount = parseInt(visitCounterEl.textContent, 10) || 48219;
+        const nextVal = String(currentCount + 1).padStart(7, "0");
+        visitCounterEl.textContent = nextVal;
+        if (headerCounterEl) headerCounterEl.textContent = nextVal;
+        loadRemotePosts(activeThreadId);
+        renderActiveThread();
+    });
+
+    document.getElementById("board-nav").addEventListener("click", (e) => {
+        if (e.target.tagName === "A") {
+            e.preventDefault();
+            const board = e.target.getAttribute("data-board");
+            if (board === "occult") {
+                boardNoticeEl.style.display = "none";
+            } else {
+                boardNoticeEl.style.display = "block";
+                boardNoticeEl.textContent = `Ошибка соединения с сервером раздела «${e.target.textContent}» (503 Server Busy / Connection Timed Out). Попробуйте обновить позже.`;
+            }
+        }
+    });
+
+    try {
+        renderThreadList();
+        renderActiveThread();
+        subscribeToThread(activeThreadId);
+    } catch (err) {
+        console.error("Ошибка инициализации 3ch:", err);
+    }
+</script>
+
+</body>
+</html>
