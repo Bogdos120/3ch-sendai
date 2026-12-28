@@ -591,7 +591,7 @@
  （_＿）＿）</pre>
                 </td>
                 <td>
-                    <h1 class="logo-title">3ちゃんねる (3ch) — Доска: Оккультизм и слухи [Тохоку / Сэндай]</h1>
+                    <h1 class="logo-title" id="logo-title">3ちゃんねる (3ch) — Доска: Оккультизм и слухи [Тохоку / Сэндай]</h1>
                     <div class="logo-subtitle">
                         Анонимный текстборд «Сантян» | Вы посетитель № <span id="header-counter">0048219</span> | Сервер: <span id="header-date">2000/04/12 (Ср)</span>
                     </div>
@@ -601,7 +601,7 @@
     </div>
 
     <div class="thread-list-box" id="thread-list-anchor">
-        <div class="thread-list-header">
+        <div class="thread-list-header" id="thread-list-header">
             ■ Список тредов раздела: Оккультизм / Слухи Тохоку (スレッド一覧)
         </div>
         <div class="thread-list-items" id="thread-list"></div>
@@ -725,9 +725,23 @@
     const POST_DATE_PREFIX = "00/04/12";
     const BASE_VISITS = 48219;
 
+    const boardsConfig = {
+        occult: {
+            pageTitle: "3ちゃんねる [3ch.ne.jp] - Оккультизм / Слухи Тохоку",
+            logoTitle: "3ちゃんねる (3ch) — Доска: Оккультизм и слухи [Тохоку / Сэндай]",
+            listHeader: "■ Список тредов раздела: Оккультизм / Слухи Тохоку (スレッド一覧)"
+        },
+        sendai: {
+            pageTitle: "3ちゃんねる [3ch.ne.jp] - Тохоку / Сэндай",
+            logoTitle: "3ちゃんねる (3ch) — Доска: Тохоку / Сэндай [Общий раздел]",
+            listHeader: "■ Список тредов раздела: Тохоку / Сэндай (スレッド一覧)"
+        }
+    };
+
     const threadsData = [
         {
             id: 1,
+            board: "occult",
             available: true,
             title: "[Сэндай] Чё за фигня со «спящими»? Уже не первый случай",
             posts: [
@@ -848,6 +862,7 @@
         },
         {
             id: 2,
+            board: "occult",
             available: false,
             postCount: 7,
             title: "[Игры / Железо] Кто уже урвал PayStation 2 Max в Сэндае?",
@@ -855,6 +870,7 @@
         },
         {
             id: 3,
+            board: "occult",
             available: false,
             postCount: 7,
             title: "[Сэндай] Ночью в старом районе странный гул на радио",
@@ -862,15 +878,91 @@
         },
         {
             id: 4,
+            board: "occult",
             available: false,
             postCount: 6,
             title: "[Слухи / Школы] Кто из Киэнкана? Чё у вас там с пропажей?",
+            posts: []
+        },
+        {
+            id: 5,
+            board: "sendai",
+            available: true,
+            title: "[Сэндай] Обычный чат без темы / Болталка",
+            posts: [
+                {
+                    num: 1,
+                    author: "Безымянный@Сэндай",
+                    date: "00/04/11 23:02",
+                    uid: "nK42mLp",
+                    text: "Обычный чат ни о чём для всех из Сэндая и окрестностей — погода, учёба, еда, игры, музыка, куда сходить в городе.\nПишите кто о чём хочет, только без откровенного спама, а то админ снесёт."
+                },
+                {
+                    num: 2,
+                    author: "Безымянный@Сэндай",
+                    date: "00/04/11 23:09",
+                    uid: "dR19vCx",
+                    text: ">>1\nнаконец-то нормальный тред, а не сплошная жуть из соседнего раздела (´∀`)\nкто-нибудь уже ходил в парк Цуцудзигаока смотреть сакуру или ещё рано? шёл сегодня с учёбы, почки вроде уже вот-вот раскроются"
+                },
+                {
+                    num: 3,
+                    author: "Безымянный@Сэндай",
+                    date: "00/04/11 23:16",
+                    uid: "fW83bTn",
+                    text: ">>2\nв Ниси-коэн пара деревьев уже распустилась, но ветер сегодня ледяной, за пять минут уши отваливаются. я лучше дома с лапшой посижу, тем более ночной тариф на dial-up только начался www"
+                },
+                {
+                    num: 4,
+                    author: "Безымянный@Сэндай",
+                    date: "00/04/11 23:29",
+                    uid: "hQ05zYe",
+                    text: "кто знает, в Итибантё в том мелком магазине на втором этаже ещё остались диски с саундтреками или всё смели на выходных? лень тащиться туда зря после пар"
+                },
+                {
+                    num: 5,
+                    author: "Безымянный@Сэндай",
+                    date: "00/04/12 00:14",
+                    uid: "pX61kJm",
+                    text: ">>4\nвчера заходил, полка с играми полупустая, а дисков с музыкой ещё полно было. кстати, в зале игровых автоматов через дорогу новый файтинг поставили, там школоты толпа стояла"
+                },
+                {
+                    num: 6,
+                    author: "Безымянный@Сэндай",
+                    date: "00/04/12 18:40",
+                    uid: "nK42mLp",
+                    text: "вечерний подъём треда. как среда прошла, народ? я только домой дополз, башка гудит"
+                }
+            ]
+        },
+        {
+            id: 6,
+            board: "sendai",
+            available: false,
+            postCount: 11,
+            title: "[Еда / Сэндай] Где вкусный и дешёвый рамен возле вокзала?",
+            posts: []
+        },
+        {
+            id: 7,
+            board: "sendai",
+            available: false,
+            postCount: 5,
+            title: "[Мацусима / Поездки] Куда съездить на выходные на электричке?",
+            posts: []
+        },
+        {
+            id: 8,
+            board: "sendai",
+            available: false,
+            postCount: 9,
+            title: "[Аоба / Итибантё] Кто в курсе, почему закрыли старый книжный?",
             posts: []
         }
     ];
 
     const dbBaseUrl = FIREBASE_DB_URL.trim().replace(/\/+$/, "");
     const MOD_STORAGE_KEY = "3ch_mod_session";
+    let activeBoardId = "occult";
     let activeThreadId = 1;
     let currentFilter = "";
     const remotePostsByThread = {};
@@ -881,6 +973,9 @@
 
     const topDateEl = document.getElementById("top-date");
     const headerDateEl = document.getElementById("header-date");
+    const logoTitleEl = document.getElementById("logo-title");
+    const threadListHeaderEl = document.getElementById("thread-list-header");
+    const boardNavEl = document.getElementById("board-nav");
     const modBarEl = document.getElementById("mod-bar");
     const modEmailLabelEl = document.getElementById("mod-email-label");
     const btnModLogoutEl = document.getElementById("btn-mod-logout");
@@ -1055,8 +1150,47 @@
         return formattedLines.join("\n");
     }
 
+    function getBoardThreads(boardId) {
+        return threadsData.filter(t => t.board === boardId);
+    }
+
     function getActiveThread() {
-        return threadsData.find(t => t.id === activeThreadId) || threadsData[0];
+        return threadsData.find(t => t.id === activeThreadId) || getBoardThreads(activeBoardId)[0] || threadsData[0];
+    }
+
+    function renderBoardHeader() {
+        const cfg = boardsConfig[activeBoardId] || boardsConfig.occult;
+        document.title = cfg.pageTitle;
+        logoTitleEl.textContent = cfg.logoTitle;
+        threadListHeaderEl.textContent = cfg.listHeader;
+        boardNavEl.querySelectorAll("a").forEach(a => {
+            if (a.getAttribute("data-board") === activeBoardId) {
+                a.classList.add("active-board");
+            } else {
+                a.classList.remove("active-board");
+            }
+        });
+    }
+
+    function switchBoard(boardId) {
+        if (!boardsConfig[boardId]) return;
+        activeBoardId = boardId;
+        boardNoticeEl.style.display = "none";
+        threadErrorBoxEl.style.display = "none";
+        currentFilter = "";
+        searchInputEl.value = "";
+        formStatusEl.textContent = "";
+
+        const boardThreads = getBoardThreads(boardId);
+        const firstOpen = boardThreads.find(t => t.available) || boardThreads[0];
+        if (firstOpen) {
+            activeThreadId = firstOpen.id;
+        }
+
+        renderBoardHeader();
+        renderThreadList();
+        renderActiveThread();
+        subscribeToThread(activeThreadId);
     }
 
     function getMergedPosts(thread) {
@@ -1090,8 +1224,8 @@
         }
         remoteSnapshots[threadId] = snapshot;
         remotePostsByThread[threadId] = normalized;
+        renderThreadList();
         if (threadId === activeThreadId) {
-            renderThreadList();
             renderActiveThread();
         }
         return true;
@@ -1109,6 +1243,14 @@
         } catch (err) {
             console.error("Sync error:", err);
         }
+    }
+
+    function preloadOtherThreads() {
+        threadsData.forEach(t => {
+            if (t.available && t.id !== activeThreadId) {
+                loadRemotePosts(t.id);
+            }
+        });
     }
 
     function startPolling(threadId) {
@@ -1193,7 +1335,8 @@
 
     function renderThreadList() {
         threadListEl.innerHTML = "";
-        threadsData.forEach((thread, idx) => {
+        const boardThreads = getBoardThreads(activeBoardId);
+        boardThreads.forEach((thread, idx) => {
             const link = document.createElement("a");
             link.href = "#";
             link.className = "thread-link" + (thread.id === activeThreadId ? " active-thread" : "");
@@ -1632,15 +1775,16 @@
     document.getElementById("btn-refresh").addEventListener("click", (e) => {
         e.preventDefault();
         loadRemotePosts(activeThreadId);
+        preloadOtherThreads();
         renderActiveThread();
     });
 
-    document.getElementById("board-nav").addEventListener("click", (e) => {
+    boardNavEl.addEventListener("click", (e) => {
         if (e.target.tagName === "A") {
             e.preventDefault();
             const board = e.target.getAttribute("data-board");
-            if (board === "occult") {
-                boardNoticeEl.style.display = "none";
+            if (boardsConfig[board]) {
+                switchBoard(board);
             } else {
                 boardNoticeEl.style.display = "block";
                 boardNoticeEl.textContent = `Ошибка соединения с сервером раздела «${e.target.textContent}» (503 Server Busy / Connection Timed Out). Попробуйте обновить позже.`;
@@ -1649,9 +1793,11 @@
     });
 
     try {
+        renderBoardHeader();
         renderThreadList();
         updateModUI();
         subscribeToThread(activeThreadId);
+        preloadOtherThreads();
         updateRealVisitCounter();
     } catch (err) {
         console.error("Ошибка инициализации 3ch:", err);
